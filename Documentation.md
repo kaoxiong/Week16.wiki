@@ -68,9 +68,78 @@ running the command 'make install' resulted in this:
 make: *** No rule to make target 'install'.  Stop.
 ~~~
 
-![](https://www.google.com/search?q=omg+face&client=ubuntu&hs=Yss&channel=fs&tbm=isch&source=iu&ictx=1&fir=1PoW2sriJ8IuAM%253A%252CjHMKB5M2oum2qM%252C_&usg=__TauCiad4l0ydzonGPEUYEPnpu5s%3D&sa=X&ved=0ahUKEwiMkPrDuNTaAhUFuVMKHWqfCcIQ9QEIKzAB#imgrc=1PoW2sriJ8IuAM:)
+Because non of the following command are working I did a `checkinstall make install`
+This is suppose to help
+Result: 
+~~~shell
+The program 'checkinstall' is currently not installed. You can install it by typing:
+sudo apt install checkinstall
+~~~
+so I attempt to install the command
+Result: 
+~~~shell
+E: Unable to locate package checkinstall
+~~~
 
-### Problem I had 
+Unsure what to do about using the command line to install the program I skipped
+running `make install` command and just used the GUI to install the program
+
+under the motion-master folder there is a install file so I ran that file
+Result: ** It was a text file ** and inside were the steps to install the program
+
+Steps from the txt file:
+Install basic build packages:
+    `sudo apt-get install autoconf automake pkgconf libtool libjpeg8-dev build-essential libzip-dev`
+
+Install FFMPEG packages
+    `sudo apt-get install libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libavdevice-dev`
+
+Once required packages are installed, execute:
+~~shell  
+autoreconf -fiv
+./configure
+make
+make install
+~~~
+The errors I got trying to install the basic build package:
+~~~shell
+E: Unable to locate package pkgconf
+E: Unable to locate package libzip-dev
+~~~
+solution for the error I went on the Ubuntu [package website](https://packages.ubuntu.com/)
+and searched up the package that were unable to be located even after a update
+
+The search for the package didn't help so I just removed the two package from the command
+and installed the reset of the package
+
+Installing the FFMPEG packages:
+Results: 
+~~~shell
+E: Unable to locate package libavformat-dev
+E: Unable to locate package libavcodec-dev
+E: Unable to locate package libavutil-dev
+E: Unable to locate package libswscale-dev
+E: Unable to locate package libavdevice-dev
+~~~
+Unsure what to do I skipped the FFMPEG
+
+running the Execution command: 
+Result from running the `./configure` command:
+
+~~~shell
+configure: error: Required ffmpeg packages 'libavutil-dev libavformat-dev libavcodec-dev libswscale-dev libavdevice-dev' were not found.  Please check motion_guide.html and install necessary dependencies or use the '--without-ffmpeg' configuration option.
+~~~
+skipping on to the next one, I am unsure what to do.
+
+Result from running the `make` command:
+~~~shell
+make: *** No targets specified and no makefile found.  Stop.
+~~~
+assuming the `make install` will result in the same error I gave up.
+ 
+### Problem I could not fix
 
 I did not have admin right on soot splash and because of this I was unable to do anything on 
 soot splash so I just install the program on my linux os instead.
+
+### Thank You for your time
